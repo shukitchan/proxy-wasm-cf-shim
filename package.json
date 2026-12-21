@@ -1,0 +1,34 @@
+{
+  "name": "proxy-wasm-cf-shim-workspace",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Run proxy-wasm plugins as Cloudflare Workers",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "npm run build -w proxy-wasm-cf-shim",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm test -w proxy-wasm-cf-shim",
+    "lint": "eslint .",
+    "fmt": "prettier --write .",
+    "fmt:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.76.0"
+  },
+  "allowScripts": {
+    "esbuild": true,
+    "workerd": true
+  }
+}

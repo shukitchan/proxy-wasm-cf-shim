@@ -1,0 +1,10 @@
+node_modules/
+dist/
+build/
+.wrangler/
+*.log
+.DS_Store
+/examples/cf-plugin/target/
+/examples/cf-plugin/Cargo.lock
+/packages/host/test/fixtures/
+/packages/template/plugin.wasm

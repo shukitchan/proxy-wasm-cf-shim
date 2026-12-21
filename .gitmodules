@@ -1,0 +1,3 @@
+[submodule "third_party/proxy-wasm-rust-sdk"]
+	path = third_party/proxy-wasm-rust-sdk
+	url = https://github.com/proxy-wasm/proxy-wasm-rust-sdk.git
