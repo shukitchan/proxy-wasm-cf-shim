@@ -1,0 +1,21 @@
+[package]
+name = "cf-plugin"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "proxy-wasm example plugin that reads Cloudflare request properties"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+log = "0.4"
+proxy-wasm = { path = "../../third_party/proxy-wasm-rust-sdk" }
+
+[profile.release]
+lto = true
+opt-level = 3
+codegen-units = 1
+panic = "abort"
+strip = "debuginfo"
