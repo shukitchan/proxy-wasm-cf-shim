@@ -36,7 +36,9 @@ against the [ABI v0.2.1 specification](https://github.com/proxy-wasm/spec/tree/m
 
 ## Quick start
 
-Prerequisites: Node 20+, Rust with the `wasm32-wasip1` target (`rustup target add wasm32-wasip1`).
+Prerequisites: Node 20+ and rustup. `rust-toolchain.toml` pins Rust 1.99 with the
+`wasm32-wasip1` target, because the vendored SDK v0.2.5 exports `_initialize` itself and Rust
+1.100+ links a second one into wasip1 cdylibs (fixed on the SDK's unreleased main branch).
 
 ```sh
 git clone --recurse-submodules <this repo>

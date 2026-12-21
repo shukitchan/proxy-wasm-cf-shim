@@ -1,0 +1,7 @@
+# proxy-wasm Rust SDK v0.2.5 exports `_initialize` itself, which collides with the
+# `_initialize` that Rust >= 1.100 links into wasm32-wasip1 cdylibs. Stay on 1.99 until the
+# submodule moves to an SDK release that includes proxy-wasm/proxy-wasm-rust-sdk#389.
+[toolchain]
+channel = "1.99.1"
+targets = ["wasm32-wasip1"]
+components = ["rustfmt"]
