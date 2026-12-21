@@ -1,0 +1,31 @@
+{
+  "name": "proxy-wasm-cf-shim",
+  "version": "0.1.0",
+  "description": "proxy-wasm host shim: run proxy-wasm HTTP filter plugins inside Cloudflare Workers",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "^0.23.0",
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "vitest": "^4.1.0",
+    "wrangler": "^4.176.0"
+  }
+}
