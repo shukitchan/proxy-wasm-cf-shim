@@ -1,0 +1,6 @@
+{
+  // Configuration used only by the vitest workers pool.
+  "name": "proxy-wasm-cf-shim-test",
+  "compatibility_date": "2025-12-01",
+  "rules": [{ "type": "CompiledWasm", "globs": ["**/*.wasm"], "fallthrough": true }],
+}
