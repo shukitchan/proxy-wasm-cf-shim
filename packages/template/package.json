@@ -1,0 +1,21 @@
+{
+  "name": "proxy-wasm-cf-shim-template",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Template Worker that runs a proxy-wasm plugin with proxy-wasm-cf-shim",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "check": "wrangler deploy --dry-run --outdir=dist",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "proxy-wasm-cf-shim": "*"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "wrangler": "^4.176.0"
+  }
+}

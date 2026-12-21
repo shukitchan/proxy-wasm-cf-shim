@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-wasip1
+          components: rustfmt
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            third_party/proxy-wasm-rust-sdk/examples/http_headers -> ../../../../build/cargo-target
+            examples/cf-plugin -> ../../build/cargo-target
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build plugins
+        run: make wasm fixtures
+
+      - name: Format and lint
+        run: |
+          npm run fmt:check
+          npm run lint
+          cargo fmt --manifest-path examples/cf-plugin/Cargo.toml -- --check
+
+      - name: Build library
+        run: npm run build
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Test
+        run: npm test
+
+      - name: Template bundle check
+        run: |
+          cp build/wasm/http_headers.wasm packages/template/plugin.wasm
+          npm run check -w proxy-wasm-cf-shim-template

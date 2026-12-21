@@ -1,0 +1,23 @@
+name = "proxy-wasm-cf-shim-template"
+main = "src/index.ts"
+compatibility_date = "2025-12-01"
+
+# Plugin modules are compiled at deploy time; the Worker only instantiates them.
+[[rules]]
+type = "CompiledWasm"
+globs = ["**/*.wasm"]
+fallthrough = true
+
+[vars]
+# Bytes handed to proxy_on_configure. Use `wrangler secret put PLUGIN_CONFIG` for secrets.
+PLUGIN_CONFIG = ""
+# Where filtered requests go. Leave empty to forward to the incoming URL (Worker on a route).
+ORIGIN = "https://example.com"
+# Cluster names the plugin may call through proxy_http_call, as JSON {name: url}.
+CLUSTERS = '{"httpbin":"https://httpbin.org"}'
+# "true" forwards requests unfiltered when the plugin fails instead of answering 500.
+FAIL_OPEN = "false"
+
+# Uncomment to let a Cron Trigger drive proxy_on_tick between requests.
+# [triggers]
+# crons = ["*/5 * * * *"]
